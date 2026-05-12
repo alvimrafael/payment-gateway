@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: payment_gateway
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+    ports: ["5432:5432"]
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # Management UI
+
+#  api:
+#    build: .
+#    ports: ["3000:3000"]
+#    depends_on: [postgres, rabbitmq]
+#    environment:
+#      DATABASE_URL: postgres://pguser:pgpass@postgres/payment_gateway
+#      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
